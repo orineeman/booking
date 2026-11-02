@@ -21,6 +21,7 @@
     if (query.get('m')) params.set('m', query.get('m'));
     else if (parts.length > 1) params.set('b', parts[parts.length - 1]);
     else if (query.get('b')) params.set('b', query.get('b'));
+    params.set('via', 'gh'); // בלי הסימון הזה ה-Web App מפנה לכאן במקום להציג את הדף
     const qs = params.toString();
     document.getElementById('app').src = EXEC_URL + (qs ? '?' + qs : '');
   </script>
