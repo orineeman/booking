@@ -118,8 +118,12 @@ $('bookForm').addEventListener('submit', async e => {
     setStatus('נא לבחור מיקום לפגישה.', true);
     return;
   }
-  if (!data.name.trim() || !data.phone.trim()) {
-    setStatus('נא למלא שם וטלפון.', true);
+  if (!data.name.trim() || !data.phone.trim() || !data.email.trim()) {
+    setStatus('נא למלא שם, טלפון ומייל.', true);
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
+    setStatus('כתובת המייל אינה תקינה.', true);
     return;
   }
   $('submitBtn').disabled = true;
