@@ -132,7 +132,7 @@ $('bookForm').addEventListener('submit', async e => {
     const r = await api('book', { b: BOOT.key, start: selSlot.start, form: data });
     setStatus('');
     showDone('✓', 'הפגישה נקבעה!', 'יום ' + r.day + ' בשעה ' + r.time + ' · ' + r.location,
-      r.invited ? 'זימון נשלח למייל שלך.' : 'מומלץ לרשום את המועד ביומן שלך.');
+      r.emailed ? 'אישור עם לינק לשינוי או ביטול נשלח למייל שלך.' : 'מומלץ לרשום את המועד ביומן שלך.');
     $('doneLink').href = r.manageUrl;
     $('doneLink').textContent = r.manageUrl;
     $('doneManage').hidden = false;
@@ -193,7 +193,7 @@ $('moveConfirmBtn').addEventListener('click', async () => {
     const r = await api('reschedule', { m: BOOT.manageToken, start: selSlot.start });
     setStatus('');
     showDone('✓', 'המועד עודכן!', 'יום ' + r.day + ' בשעה ' + r.time + ' · ' + r.location,
-      'אם קיבלת זימון במייל, הוא עודכן אוטומטית. הלינק לניהול הפגישה נשאר אותו לינק.');
+      (r.emailed ? 'מייל עם המועד החדש נשלח אליך. ' : '') + 'הלינק לניהול הפגישה נשאר אותו לינק.');
   } catch (err) {
     $('moveConfirmBtn').disabled = false;
     const msg = errText(err);
@@ -210,7 +210,7 @@ $('cancelBtn').addEventListener('click', async () => {
     const r = await api('cancel', { m: BOOT.manageToken });
     setStatus('');
     showDone('✓', 'הפגישה בוטלה', 'הפגישה ביום ' + r.day + ' בשעה ' + r.time + ' בוטלה.',
-      'אם קיבלת זימון במייל, הוא בוטל אוטומטית.');
+      (r.emailed ? 'מייל על הביטול נשלח אליך.' : ''));
   } catch (err) {
     $('cancelBtn').disabled = false;
     setStatus(errText(err), true);
